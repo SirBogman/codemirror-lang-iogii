@@ -1,5 +1,4 @@
 node_modules/
 dist/
 coverage/
-src/parser.js
-src/parser.terms.js
+codemirror-lang-iogii-*.tgz

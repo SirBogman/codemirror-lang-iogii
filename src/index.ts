@@ -1,25 +1,9 @@
-import {LRLanguage, LanguageSupport} from "@codemirror/language"
-import {styleTags, tags as t} from "@lezer/highlight"
-import {parser} from "./syntax.grammar"
+import {defineLanguageFacet, Language, LanguageSupport} from "@codemirror/language"
+import {IogiiParser} from "./parser"
 
-export const iogiiLanguage = LRLanguage.define({
-  parser: parser.configure({
-    props: [
-      styleTags({
-        Character: t.character,
-        Commas: t.separator,
-        Identifier: t.name,
-        LineComment: t.lineComment,
-        Number: t.number,
-        Operator: t.operator,
-        String: t.string
-      })
-    ]
-  }),
-  languageData: {
-    commentTokens: {line: "# "}
-  }
-})
+const data = defineLanguageFacet({commentTokens: {line: "# "}})
+
+export const iogiiLanguage = new Language(data, new IogiiParser(data), [], "iogii")
 
 export function iogii() {
   return new LanguageSupport(iogiiLanguage)
